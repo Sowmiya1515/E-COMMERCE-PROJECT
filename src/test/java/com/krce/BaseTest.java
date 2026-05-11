@@ -40,7 +40,6 @@ public class BaseTest {
         Assert.assertTrue(driver.getCurrentUrl().contains("dashboard"));
         System.out.println("Successful Login Test Passed");
     }
-
     @Test(priority = 2)
     public void verifyLoginFailure() {
         driver.get(loginurl);
@@ -50,6 +49,10 @@ public class BaseTest {
         WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast-message")));
         Assert.assertEquals(errorMessage.getText(), "Incorrect email or password.");
         System.out.println("Invalid Login Test Passed");
+    }
+    @Test(priority = 3)
+    public void verifyLogout(){
+
     }
 }
 
